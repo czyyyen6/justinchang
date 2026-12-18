@@ -884,3 +884,11 @@ section {
     display: none;
   }
 }
+
+/* Mobile Header Spacing */
+@media (max-width: 767px) {
+  .site-header .nav-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
