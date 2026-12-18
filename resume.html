@@ -11,7 +11,15 @@
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="site-logo">Cheng-Yen (Justin) Chang</a>
-      <nav class="site-nav">
+      <button class="mobile-menu-toggle"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-navigation">
+        ☰
+      </button>
+      <nav class="site-nav" id="mobile-navigation">
+
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="portfolio.html">Work</a></li>
@@ -287,6 +295,55 @@
       <p>&copy; 2026 Cheng-Yen (Justin) Chang. All rights reserved.</p>
     </div>
   </footer>
+
+
+<!-- Mobile Navigation -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const header = document.querySelector(".site-header");
+  const menuButton = document.querySelector(".mobile-menu-toggle");
+  const navigation = document.querySelector(".site-nav");
+
+  if (!header || !menuButton || !navigation) return;
+
+  function closeMenu() {
+    navigation.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    menuButton.textContent = "☰";
+  }
+
+  menuButton.addEventListener("click", function () {
+    const isOpen = navigation.classList.toggle("is-open");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+    menuButton.textContent = isOpen ? "×" : "☰";
+  });
+
+  navigation.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 768) {
+      closeMenu();
+    }
+  });
+
+  header.classList.add("mobile-menu-ready");
+});
+</script>
+
 
 </body>
 </html>
